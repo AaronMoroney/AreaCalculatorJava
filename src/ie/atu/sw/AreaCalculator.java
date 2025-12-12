@@ -4,11 +4,15 @@ import java.util.Scanner;
 public class AreaCalculator {
 	//scanner object allows us to read in from a console
 	private Scanner scanner;
+	private boolean keepRunning = true;
 	
 	public AreaCalculator() {
 		scanner = new Scanner(System.in);
-		init();
-		processInput();
+		
+		while (keepRunning == true) {
+			init();
+			processInput();
+		}
 	}
 	
 	public void calculateCircle() {
@@ -47,7 +51,7 @@ public class AreaCalculator {
 		switch(choice) {
 			case 1		-> calculateCircle();
 			case 2		-> calculateTriangle();
-			case 3		-> System.exit(0);
+			case 3		-> keepRunning = false;
 			default 	-> System.out.println("invalid selection");
 		}
 	}
